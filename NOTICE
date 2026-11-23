@@ -1,0 +1,29 @@
+ESG Desk
+Copyright 2026 the ESG Desk contributors (Vsquared Ventures, UVC Partners)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+THIRD-PARTY MATERIAL
+--------------------
+
+Invest Europe ESG reporting templates
+  Files (not distributed): lib/templates/invest-europe-2025.xlsx,
+         lib/templates/invest-europe-2026.xlsx, lib/templates/ie-mrf/ (spec-gp.xlsx,
+         spec-fund.xlsx, spec-pc.xlsx, spec.json).
+  Included, derived from them: the catalogues lib/templates/invest-europe*.ts.
+  Copyright: Invest Europe. All rights in these templates and in the Invest Europe
+  ESG reporting framework belong to Invest Europe.
+  The workbooks (*.xlsx) and the specification (ie-mrf/) are NOT distributed with
+  this project. The software can read and write them (interoperability) if you
+  download them from Invest Europe yourself and place them at these paths (see
+  docs/SELF-HOSTING.md); it runs without them. Only the TypeScript catalogues
+  derived from them (lib/templates/invest-europe*.ts) are included. The Apache-2.0
+  licence of this project does NOT extend to Invest Europe's material.
+
+SFDR principal adverse impact (PAI) indicators
+  Files: lib/templates/sfdr-pai*.ts
+  The indicator names and definitions follow Commission Delegated Regulation
+  (EU) 2022/1288, which is published by the European Union.
+
+Other dependencies are installed through npm and keep their own licences
+(see package-lock.json).

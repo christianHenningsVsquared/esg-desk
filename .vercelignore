@@ -1,0 +1,7 @@
+# Nicht mit hochladen (CLI-Deploy): lokale Secrets, Build-Reste, lokale Demo, Kit-Referenzbilder.
+.env*
+!.env.example
+.next
+node_modules
+local-demo
+design/reference

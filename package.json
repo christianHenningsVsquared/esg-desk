@@ -1,0 +1,37 @@
+{
+  "name": "esg-desk",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "ESG Desk — non-financial data collection and multi-framework sustainability reporting for venture funds and their portfolio companies.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test lib/framework-matrix.test.ts scripts/self-host-lib.test.mjs",
+    "setup": "node scripts/self-host-setup.mjs",
+    "update": "node scripts/self-host-setup.mjs --update"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.49.4",
+    "exceljs": "^4.4.0",
+    "jszip": "3.10.1",
+    "lucide-react": "^0.511.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2"
+  }
+}

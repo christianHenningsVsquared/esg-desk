@@ -1,0 +1,135 @@
+/* ESG Tool — design tokens. GENERATED from tokens/tokens.json. Do not edit values here; edit tokens.json and regenerate.
+   Theme model: light on :root; dark via OS preference unless data-theme="light"; data-theme="dark" forces dark. */
+
+:root {
+  --surface: #f5f8f7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ebf1ef;
+  --line: #d9e3e0;
+  --line-strong: #7d8f8a;
+  --ink: #12201d;
+  --ink-muted: #52625e;
+  --brand: #0d766e;
+  --brand-strong: #0a5f58;
+  --brand-soft: #ddf1ed;
+  --on-brand: #ffffff;
+  --link: var(--brand);
+  --focus: var(--brand);
+  --pillar-e: #0d766e;
+  --pillar-e-soft: #ddf1ed;
+  --pillar-s: #c27a12;
+  --pillar-s-ink: #8a4b00;
+  --pillar-s-soft: #fdf0d9;
+  --pillar-g: #2f4790;
+  --pillar-g-soft: #e6ebf8;
+  --on-pillar: #ffffff;
+  --on-pillar-s: #12201d;
+  --positive: #0b6b4f;
+  --positive-soft: #e2f4ec;
+  --caution: #8a4b00;
+  --caution-soft: #fdf0d9;
+  --critical: #b42318;
+  --critical-soft: #fde7e5;
+  --seq-1: #ddf1ed;
+  --seq-2: #9fd8ce;
+  --seq-3: #4fb3a6;
+  --seq-4: #0d766e;
+  --seq-5: #064540;
+  --shadow-1: 0 1px 2px rgba(18,32,29,0.06), 0 1px 1px rgba(18,32,29,0.04);
+  --shadow-2: 0 8px 24px rgba(18,32,29,0.12);
+
+  /* spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-logo: 22%;
+  --radius-pill: 999px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #0b1413;
+    --surface-raised: #13201e;
+    --surface-sunken: #1a2a27;
+    --line: #22332f;
+    --line-strong: #5b746e;
+    --ink: #e4eeeb;
+    --ink-muted: #9aaea9;
+    --brand: #3cc2b2;
+    --brand-strong: #5fd3c4;
+    --brand-soft: #0f2f2b;
+    --on-brand: #052522;
+    --pillar-e: #3cc2b2;
+    --pillar-e-soft: #0f2f2b;
+    --pillar-s: #f2b54a;
+    --pillar-s-ink: #f2b54a;
+    --pillar-s-soft: #33240a;
+    --pillar-g: #9db0f0;
+    --pillar-g-soft: #1b2340;
+    --on-pillar: #0b1413;
+    --on-pillar-s: #13201e;
+    --positive: #4fd39a;
+    --positive-soft: #0f2a1f;
+    --caution: #f2b54a;
+    --caution-soft: #33240a;
+    --critical: #ff8a7f;
+    --critical-soft: #3a1512;
+    --seq-1: #0f2f2b;
+    --seq-2: #145249;
+    --seq-3: #1f8075;
+    --seq-4: #3cc2b2;
+    --seq-5: #a6ebe1;
+    --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-2: 0 8px 24px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface: #0b1413;
+  --surface-raised: #13201e;
+  --surface-sunken: #1a2a27;
+  --line: #22332f;
+  --line-strong: #5b746e;
+  --ink: #e4eeeb;
+  --ink-muted: #9aaea9;
+  --brand: #3cc2b2;
+  --brand-strong: #5fd3c4;
+  --brand-soft: #0f2f2b;
+  --on-brand: #052522;
+  --pillar-e: #3cc2b2;
+  --pillar-e-soft: #0f2f2b;
+  --pillar-s: #f2b54a;
+  --pillar-s-ink: #f2b54a;
+  --pillar-s-soft: #33240a;
+  --pillar-g: #9db0f0;
+  --pillar-g-soft: #1b2340;
+  --on-pillar: #0b1413;
+  --on-pillar-s: #13201e;
+  --positive: #4fd39a;
+  --positive-soft: #0f2a1f;
+  --caution: #f2b54a;
+  --caution-soft: #33240a;
+  --critical: #ff8a7f;
+  --critical-soft: #3a1512;
+  --seq-1: #0f2f2b;
+  --seq-2: #145249;
+  --seq-3: #1f8075;
+  --seq-4: #3cc2b2;
+  --seq-5: #a6ebe1;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}

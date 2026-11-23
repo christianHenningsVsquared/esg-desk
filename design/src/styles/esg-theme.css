@@ -1,0 +1,99 @@
+/* ESG Tool — Tailwind CSS v4 theme mapping. Import AFTER tailwindcss and esg-tokens.css:
+     @import "tailwindcss";
+     @import "./esg-tokens.css";
+     @import "./esg-theme.css";
+   Colors resolve to the runtime CSS variables, so light/dark switch without `dark:` variants. */
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-pillar-e: var(--pillar-e);
+  --color-pillar-e-soft: var(--pillar-e-soft);
+  --color-pillar-s: var(--pillar-s);
+  --color-pillar-s-ink: var(--pillar-s-ink);
+  --color-pillar-s-soft: var(--pillar-s-soft);
+  --color-pillar-g: var(--pillar-g);
+  --color-pillar-g-soft: var(--pillar-g-soft);
+  --color-on-pillar: var(--on-pillar);
+  --color-on-pillar-s: var(--on-pillar-s);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-seq-1: var(--seq-1);
+  --color-seq-2: var(--seq-2);
+  --color-seq-3: var(--seq-3);
+  --color-seq-4: var(--seq-4);
+  --color-seq-5: var(--seq-5);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+
+  --shadow-card: var(--shadow-1);
+  --shadow-overlay: var(--shadow-2);
+}
+
+@theme {
+  /* Fonts: next/font exposes --font-instrument-sans and --font-plex-mono (see src/app/fonts.ts). */
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Spacing: Tailwind's 4px base already equals the token grid.
+     space-1=1 · space-2=2 · space-3=3 · space-4=4 · space-5=6 · space-6=8 · space-7=12 · space-8=16 (Tailwind units) */
+  --spacing: 4px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-logo: 22%;
+
+  /* Type scale → utilities text-display, text-heading-lg … text-data */
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.02em;
+  --text-heading-lg: 28px;
+  --text-heading-lg--line-height: 34px;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-lg--letter-spacing: -0.01em;
+  --text-heading-md: 20px;
+  --text-heading-md--line-height: 28px;
+  --text-heading-md--font-weight: 600;
+  --text-heading-sm: 16px;
+  --text-heading-sm--line-height: 24px;
+  --text-heading-sm--font-weight: 600;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 600;
+  --text-label--letter-spacing: 0.06em;
+  --text-kpi: 32px;
+  --text-kpi--line-height: 36px;
+  --text-kpi--font-weight: 500;
+  --text-kpi--letter-spacing: -0.01em;
+  --text-data: 13px;
+  --text-data--line-height: 20px;
+  --text-data--font-weight: 400;
+}
+
+@layer base {
+  html { background: var(--surface); color: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+}

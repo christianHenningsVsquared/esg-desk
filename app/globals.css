@@ -1,0 +1,28 @@
+/* ESG-Design-System: Tokens (Hell/Dunkel) aus design/tokens/tokens.json — nicht von Hand ändern,
+   sondern tokens.json ändern und design/scripts/build-tokens.mjs laufen lassen. */
+@import "./styles/esg-tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  body {
+    font-family: var(--font-instrument-sans), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

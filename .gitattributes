@@ -1,0 +1,2 @@
+# Windows-Batchdateien brauchen CRLF (Sprungmarken/goto brechen sonst)
+*.cmd text eol=crlf
