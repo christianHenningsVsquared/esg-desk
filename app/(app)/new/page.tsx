@@ -391,7 +391,7 @@ function StepCompanies({
   excluded: Set<string>;
   units: OrgUnitRow[];
   frameworks: MatrixFramework[];
-  ieVersion: string;
+  ieVersion: IeVersion;
 }) {
   const activeOf = (hs: HoldingWithCompany[]) => hs.filter((h) => h.is_active && h.company?.is_active);
   const anyActive = portfolios.some((p) => activeOf(p.holdings).length > 0);

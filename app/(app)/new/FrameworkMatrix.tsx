@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Badge } from "@components/ui/badge";
 import { MatrixToggle } from "@components/ui/matrix-toggle";
 import { IE_ROW, cellName, frameworkEligibleForFund, type MatrixCell } from "@lib/framework-matrix";
-import { PC_TIER_LABELS, PC_TIER_TONES, type OrgUnitRow, type PcTier } from "@lib/db/types";
+import { PC_TIER_TONES, type OrgUnitRow, type PcTier } from "@lib/db/types";
 import { tierName, type LatestFte } from "@lib/size-class";
+import { tierRange, type IeVersion } from "@lib/templates/invest-europe";
 
 export type MatrixFramework = {
   id: string; name: string; ownerId: string | null; isTemplate: boolean; count: number;
@@ -23,7 +24,7 @@ export function FrameworkMatrix({
 }: {
   groups: { gp: { id: string; name: string }; funds: { fund: OrgUnitRow; companies: OrgUnitRow[] }[] }[];
   frameworks: MatrixFramework[];
-  ieVersion: string;
+  ieVersion: IeVersion;
   excluded: Set<string>;
   extraTicked: MatrixCell[];
   ftes: Map<string, LatestFte>;
@@ -69,11 +70,15 @@ export function FrameworkMatrix({
                       const f = ftes.get(c.id);
                       const stale = f && f.suggested !== c.pc_tier;
                       return (
-                        <th key={`${fund.id}-${c.id}`} className={`${th} min-w-28 max-w-40 normal-case font-normal text-ink ${i === 0 ? "border-l border-line" : ""}`}>
-                          <span className="block truncate" title={c.name}>{c.name}</span>
+                        <th key={`${fund.id}-${c.id}`} className={`${th} min-w-32 max-w-40 normal-case font-normal text-ink ${i === 0 ? "border-l border-line" : ""}`}>
+                          {/* Name umbrechen statt abschneiden (üblich zwei Zeilen; ohne die Sperrung der Kopfzeile passt mehr in die
+                              Spalte); Größenklasse ohne FTE-Spanne, die steht im Tooltip (2026-11-26). */}
+                          <span className="block break-words tracking-normal">{c.name}</span>
                           <span className="mt-0.5 flex flex-wrap items-center gap-1">
                             {c.pc_tier ? (
-                              <Badge tone={PC_TIER_TONES[c.pc_tier as PcTier]}>{PC_TIER_LABELS[c.pc_tier as PcTier]}</Badge>
+                              <span title={tierRange(c.pc_tier as PcTier, ieVersion)}>
+                                <Badge tone={PC_TIER_TONES[c.pc_tier as PcTier]}>{tierName(c.pc_tier as PcTier)}</Badge>
+                              </span>
                             ) : (
                               <Badge tone="neutral">no size class</Badge>
                             )}

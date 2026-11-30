@@ -344,6 +344,8 @@ export async function addExistingMetricAction(formData: FormData) {
 export async function deleteFrameworkAction(formData: FormData) {
   const id = String(formData.get("framework_id") ?? "");
   await requireAnalyst("/frameworks");
+  // Nur aus dem Bestätigungsdialog (2026-11-26); ohne Bestätigung dorthin statt zu löschen.
+  if (formData.get("confirm") !== "yes") redirect(`/frameworks?del=${encodeURIComponent(id)}`);
   const fw = await getFramework(id);
   const res = await deleteOwnedFramework(id);
   if (res.error) fail("/frameworks", res.error.message);

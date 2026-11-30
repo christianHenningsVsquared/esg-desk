@@ -7,7 +7,7 @@ import { PageHeader } from "@components/layout/app-shell";
 import { DbErrorNotice } from "@components/layout/schema-notice";
 import { AutoSubmitSelect } from "@components/ui/auto-submit-select";
 import { Badge } from "@components/ui/badge";
-import { Button } from "@components/ui/button";
+import { Button, ButtonLink } from "@components/ui/button";
 import { Card, CardBody, CardHeader, EmptyState } from "@components/ui/card";
 import { Field, Input, Select } from "@components/ui/field";
 import { Notice } from "@components/ui/notice";
@@ -32,6 +32,8 @@ export default async function FrameworksPage({
 }: {
   searchParams: Promise<{
     view?: string; deleted?: string; error?: string; inactive?: string; imported?: string; q?: string; fw?: string;
+    /** Rahmenwerk, dessen Löschen gerade bestätigt wird (Dialog). */
+    del?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -139,13 +141,15 @@ export default async function FrameworksPage({
                         >
                           Metrics
                         </Link>
+                        {/* Löschen erst nach Bestätigung im Dialog (2026-11-26) — wie in Organisation. */}
                         {canWrite && !isTemplateFramework(f) && (
-                          <form action={deleteFrameworkAction}>
-                            <input type="hidden" name="framework_id" value={f.id} />
-                            <button type="submit" className="rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50">
-                              Delete
-                            </button>
-                          </form>
+                          <Link
+                            href={`/frameworks?${new URLSearchParams({ ...(showInactive ? { inactive: "1" } : {}), del: f.id }).toString()}`}
+                            scroll={false}
+                            className="rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50"
+                          >
+                            Delete
+                          </Link>
                         )}
                       </li>
                     ))}
@@ -190,6 +194,34 @@ export default async function FrameworksPage({
 
           </>
         )}
+        {canWrite && params.del && (() => {
+          const target = (frameworks.data ?? []).find((f) => f.id === params.del && !isTemplateFramework(f));
+          if (!target) return null;
+          return (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="del-title"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/40 px-4"
+            >
+              <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+                <h2 id="del-title" className="text-base font-semibold text-neutral-900">
+                  Delete framework “{target.name}”?
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                  This deletes the framework with all its questions, and its own KPIs that are not used anywhere else. A
+                  framework that is used in a campaign or report cannot be deleted. This cannot be undone.
+                </p>
+                <form action={deleteFrameworkAction} className="mt-4 flex justify-end gap-2">
+                  <input type="hidden" name="framework_id" value={target.id} />
+                  <input type="hidden" name="confirm" value="yes" />
+                  <ButtonLink href={showInactive ? "/frameworks?inactive=1" : "/frameworks"}>Cancel</ButtonLink>
+                  <Button type="submit" variant="danger">Delete permanently</Button>
+                </form>
+              </div>
+            </div>
+          );
+        })()}
       </div>
     </>
   );
